@@ -1,29 +1,56 @@
 {
   "expo": {
-    "name": "WaterAlarmApp",
-    "slug": "WaterAlarmApp",
-    "version": "1.0.0",
+    "name": "물먹는 알람",
+    "slug": "water-alarm-app",
+    "version": "1.0.2",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-512x512.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1e90ff"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mediguard.wateralarm",
+      "buildNumber": "3",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "물 섭취 알람을 위해 알림 권한이 필요합니다."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1e90ff"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.mediguard.wateralarm",
+      "versionCode": 3,
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon-192x192.png",
+          "color": "#1e90ff",
+          "sounds": []
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id-here"
+      }
     }
   }
 }
